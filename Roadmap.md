@@ -38,7 +38,7 @@ One way of implementing an API could be to implement a subset of the **defcon** 
 
 * https://github.com/typesupply/defcon
 * http://www.robodocs.info/defcon/documentation/source/objects/info.html
-* http://unifiedfontobject.org/filestructure/fontinfo.html
+* http://unifiedfontobject.org/versions/ufo3/fontinfo.html
 
 ## Glyph set operations
 
