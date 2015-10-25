@@ -28,10 +28,6 @@ In theory, various SFNT values can be autocalculated into "best values" based on
 * https://github.com/behdad/fonttools/issues/329
 * https://github.com/behdad/fonttools/issues/387
 
-### Simplified API for `name` table
-
-The `name` table in particular is one that often gets edited using fontTools, since customizations and renamings are often done as the last step. It would be wonderful to have a more simplified way to do this, especially since the `name` table is tedious to deal with at the low level. 
-
 ### Subset of defcon API
 
 One way of implementing an API could be to implement a subset of the **defcon** API that is used with UFO, but for fontTools. For example, the [`info`](https://github.com/typesupply/defcon/blob/master/Lib/defcon/objects/info.py) defcon object provides a reasonable abstraction over various non-glyph-specific font data, including naming. It might be useful to implement it (and possibly a few others) with fontTools, so for a small subset of functionality, defcon UFO access and fontTools access could be done with the same methods. 
@@ -39,6 +35,10 @@ One way of implementing an API could be to implement a subset of the **defcon** 
 * https://github.com/typesupply/defcon
 * http://www.robodocs.info/defcon/documentation/source/objects/info.html
 * http://unifiedfontobject.org/versions/ufo3/fontinfo.html
+
+### Simplified API for `name` table
+
+The `name` table in particular is one that often gets edited using fontTools, since customizations and renamings are often done as the last step. It would be wonderful to have a more simplified way to do this, especially since the `name` table is tedious to deal with at the low level. This could be done with the defcon-compatible API. 
 
 ## Glyph set operations
 
