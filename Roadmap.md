@@ -34,7 +34,7 @@ The `name` table in particular is one that often gets edited using fontTools, si
 
 ### Subset of defcon API
 
-One way of implementing an API could be to implement a subset of the **defcon** API that is used with UFO, but for fontTools. For example, the `[info](https://github.com/typesupply/defcon/blob/master/Lib/defcon/objects/info.py)` defcon object provides a reasonable abstraction over various non-glyph-specific font data, including naming. It might be useful to implement it (and possibly a few others) with fontTools, so for a small subset of functionality, defcon UFO access and fontTools access could be done with the same methods. 
+One way of implementing an API could be to implement a subset of the **defcon** API that is used with UFO, but for fontTools. For example, the [`info`](https://github.com/typesupply/defcon/blob/master/Lib/defcon/objects/info.py) defcon object provides a reasonable abstraction over various non-glyph-specific font data, including naming. It might be useful to implement it (and possibly a few others) with fontTools, so for a small subset of functionality, defcon UFO access and fontTools access could be done with the same methods. 
 
 * https://github.com/typesupply/defcon
 * http://www.robodocs.info/defcon/documentation/source/objects/info.html
