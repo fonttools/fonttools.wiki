@@ -1,0 +1,90 @@
+This is a collection of handy code snippets for doing various small but important tasks in fonttools.
+
+```
+# To get access to an OpenType/TrueType font
+from fontTools.ttLib import TTFont
+font = Font(filename)
+```
+
+### cmap: Things to do with glyph names, IDs, and Unicode codepoints
+
+```
+# How to use the cmap table to map characters to glyphs
+cmap = font["cmap"].getBestCmap()
+glyphs = [ cmap[ord(x)] for x in characters ]
+
+# How to determine what Unicode points are covered by the font
+codepoints = list(font["cmap"].getBestCmap().keys())
+
+# To go from glyph ID to glyph name
+name = font.getGlyphOrder()[glyphid]
+```
+
+### name: How to find and edit name strings
+
+```
+# To get the font family name in a default language:
+font["name"].getDebugName(1)
+```
+
+### metrics: How to measure various things
+
+```
+# Find the width (horizontal advance) of a glyph
+advance, lsb = font["hmtx"][glyphname]
+```
+
+### GDEF: How to interpret data from the GDEF table
+
+```
+def categorize_glyph(font,glyphname):
+    classdefs = font["GDEF"].table.GlyphClassDef.classDefs
+    assert(glyphname in classdefs)
+    if classdefs[glyphname] == 1: return ("base",None)
+    if classdefs[glyphname] == 2: return ("ligature",None)
+    if classdefs[glyphname] == 3:
+        # Now find attachment class
+        markAttachClassDef = f["GDEF"].table.MarkAttachClassDef.classDefs
+        return ("mark",markAttachClassDef[glyphname])
+    if classdefs[glyphname] == 4: return ("component",None)
+    raise ValueError
+```
+
+### GSUB/GPOS table lookups
+
+```
+#Get a list of all lookups:
+font["GSUB"].table.LookupList.Lookup
+font["GPOS"].table.LookupList.Lookup
+
+# Generally speaking the "stuff" you want is within a subtable:
+lookup = font["GPOS"].table.LookupList.Lookup[0]
+for s in lookup.SubTable:
+    # To get which glyphs this applies to, you often want to try
+    appliesTo = s.Coverage.glyphs
+    pass
+
+# Find the GPOS CursiveAttachment lookups
+cursives = filter(lambda x: x.LookupType==3, font["GPOS"].table.LookupList.Lookup)
+anchors = {}
+for c in cursives:
+    for s in c.SubTable:
+        for glyph, record in zip(s.Coverage.glyphs, s.EntryExitRecord):
+            anchors[glyph] = []
+            if record.EntryAnchor:
+                anchors[glyph].append( (record.EntryAnchor.XCoordinate, record.EntryAnchor.YCoordinate) )
+            if record.ExitAnchor:
+                anchors[glyph].append( (record.ExitAnchor.XCoordinate, record.ExitAnchor.YCoordinate) )
+return anchors
+```
+
+### Paths
+
+```
+# How to access a glyph's path information by name (TT outlines):
+g = font["glyf"][glyphname]
+
+# How to access a glyph's path information by glyph ID (TT outlines):
+glyf = font["glyf"]
+g = glyf[glyf.getGlyphName(glyphid)]
+```
