@@ -3,7 +3,7 @@ This is a collection of handy code snippets for doing various small but importan
 ```
 # To get access to an OpenType/TrueType font
 from fontTools.ttLib import TTFont
-font = Font(filename)
+font = TTFont(filename)
 ```
 
 ### cmap: Things to do with glyph names, IDs, and Unicode codepoints
