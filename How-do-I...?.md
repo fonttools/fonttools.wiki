@@ -32,6 +32,16 @@ font["name"].getDebugName(1)
 ```
 # Find the width (horizontal advance) of a glyph
 advance, lsb = font["hmtx"][glyphname]
+# Find the bounding box of a glyph
+def boundingbox(font, glyphname):
+    metrics = {}
+    if "glyf" in font:
+      glyf = font["glyf"][glyphname]
+      metrics["xMin"], metrics["xMax"], metrics["yMin"], metrics["yMax"] = glyf.xMin, glyf.xMax, glyf.yMin, glyf.yMax
+    else:
+      bounds = font.getGlyphSet()[glyphname]._glyph.calcBounds(font.getGlyphSet())
+      metrics["xMin"], metrics["yMin"], metrics["xMax"], metrics["yMax"] = bounds
+    return bounds
 ```
 
 ### GDEF: How to interpret data from the GDEF table
@@ -44,7 +54,7 @@ def categorize_glyph(font,glyphname):
     if classdefs[glyphname] == 2: return ("ligature",None)
     if classdefs[glyphname] == 3:
         # Now find attachment class
-        markAttachClassDef = f["GDEF"].table.MarkAttachClassDef.classDefs
+        markAttachClassDef = font["GDEF"].table.MarkAttachClassDef.classDefs
         return ("mark",markAttachClassDef[glyphname])
     if classdefs[glyphname] == 4: return ("component",None)
     raise ValueError
