@@ -24,7 +24,10 @@ name = font.getGlyphOrder()[glyphid]
 
 ```
 # To get the font family name in a default language:
-font["name"].getDebugName(1)
+if not font["name"].getDebugName(16):
+    familyName = font["name"].getDebugName(1)
+else:
+    familyName = font["name"].getDebugName(16)
 ```
 
 ### metrics: How to measure various things
