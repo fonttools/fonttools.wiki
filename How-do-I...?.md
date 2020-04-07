@@ -101,3 +101,7 @@ g = font["glyf"][glyphname]
 glyf = font["glyf"]
 g = glyf[glyf.getGlyphName(glyphid)]
 ```
+
+### Draw with Drawbot
+
+- See Lynne Yun’s tutorial [Navigating TTFs via FontTools](https://github.com/lynneyun/Tutorials/blob/master/FontTools%20%26%20DrawBot/Navigating%20TTFs%20with%20fontTools.ipynb) 
