@@ -28,6 +28,9 @@ if not font["name"].getDebugName(16):
     familyName = font["name"].getDebugName(1)
 else:
     familyName = font["name"].getDebugName(16)
+
+# Names are set with the name table ID, platformID, platEncID, langID, e.g. "Windows" and English
+font["name"].setName("Acme Font", 16, 3, 1, 0x409)
 ```
 
 ### metrics: How to measure various things
