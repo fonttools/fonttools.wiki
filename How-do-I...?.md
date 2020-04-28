@@ -111,6 +111,8 @@ g = glyf[glyf.getGlyphName(glyphid)]
 # How to parse a fea file into an abstract syntax tree
 from fontTools.feaLib.parser import Parser
 parsetree = Parser(file, font.getReverseGlyphMap()).parse()
+# (Second argument can be empty if you're "purely" parsing FEA,
+# but if you pass it then additional checking/disambiguation is done.)
 ```
 
 ### Draw with Drawbot
