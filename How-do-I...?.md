@@ -105,6 +105,14 @@ glyf = font["glyf"]
 g = glyf[glyf.getGlyphName(glyphid)]
 ```
 
+### feaLib
+
+```
+# How to parse a fea file into an abstract syntax tree
+from fontTools.feaLib.parser import Parser
+parsetree = Parser(file, font.getReverseGlyphMap()).parse()
+```
+
 ### Draw with Drawbot
 
 - See Lynne Yun’s tutorial [Navigating TTFs via FontTools](https://github.com/lynneyun/Tutorials/blob/master/FontTools%20%26%20DrawBot/Navigating%20TTFs%20with%20fontTools.ipynb) 
