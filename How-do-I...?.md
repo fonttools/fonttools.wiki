@@ -115,6 +115,13 @@ parsetree = Parser(file, font.getReverseGlyphMap()).parse()
 # but if you pass it then additional checking/disambiguation is done.)
 ```
 
+### Dump an OT Table structure to XML string
+
+```
+from fontTools.misc.testTools import getXML
+"\n".join(getXML(thing.toXML))
+```
+
 ### Draw with Drawbot
 
 - See Lynne Yun’s tutorial [Navigating TTFs via FontTools](https://github.com/lynneyun/Tutorials/blob/master/FontTools%20%26%20DrawBot/Navigating%20TTFs%20with%20fontTools.ipynb) 
