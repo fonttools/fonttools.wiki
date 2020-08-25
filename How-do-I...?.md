@@ -125,10 +125,11 @@ from fontTools.misc.testTools import getXML
 ### Table manipulation
 
 ```
-# Add a new table to a font
+# Add a new table to a font, if it does not exist
 from fontTools.ttLib import newTable
-stat = font["STAT"] = newTable("STAT")
-# ... do stuff with stat ...
+if not "STAT" in font:
+   font["STAT"] = newTable("STAT")
+# ... do stuff with font["STAT"] ...
 
 ```
 
