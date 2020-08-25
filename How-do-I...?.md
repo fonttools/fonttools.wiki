@@ -122,6 +122,16 @@ from fontTools.misc.testTools import getXML
 "\n".join(getXML(thing.toXML))
 ```
 
+### Table manipulation
+
+```
+# Add a new table to a font
+from fontTools.ttLib import newTable
+stat = font["STAT"] = newTable("STAT")
+# ... do stuff with stat ...
+
+```
+
 ### Draw with Drawbot
 
 - See Lynne Yun’s tutorial [Navigating TTFs via FontTools](https://github.com/lynneyun/Tutorials/blob/master/FontTools%20%26%20DrawBot/Navigating%20TTFs%20with%20fontTools.ipynb) 
