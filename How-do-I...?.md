@@ -56,9 +56,9 @@ def boundingbox(font, glyphname):
 from fontTools.ttLib import TTFont
 from fontTools.pens.recordingPen import RecordingPen
 
-f = TTFont(filename)
-cmap = f.getBestCmap()
-gs = f.getGlyphSet()
+font = TTFont(filename)
+cmap = font.getBestCmap()
+gs = font.getGlyphSet()
 
 g1 = gs[cmap[ord("A")]]
 g2 = gs[cmap[ord("B")]]
