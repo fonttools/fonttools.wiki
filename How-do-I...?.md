@@ -50,6 +50,30 @@ def boundingbox(font, glyphname):
     return bounds
 ```
 
+### contours: How to find out if the outlines of two glyphs are the same
+
+```
+from fontTools.ttLib import TTFont
+from fontTools.pens.recordingPen import RecordingPen
+
+path = 'path/to/font.otf'
+
+f = TTFont(path, lazy=True)
+cmap = f.getBestCmap()
+gs = f.getGlyphSet()
+
+g1 = gs[cmap[ord("A")]]
+g2 = gs[cmap[ord("B")]]
+
+p1 = RecordingPen()
+p2 = RecordingPen()
+
+g1.draw(p1)
+g2.draw(p2)
+
+print(p1.value == p2.value)
+```
+
 ### GDEF: How to interpret data from the GDEF table
 
 ```
