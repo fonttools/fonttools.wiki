@@ -1,6 +1,6 @@
 This is a collection of handy code snippets for doing various small but important tasks in fonttools.
 
-```
+```python
 # To get access to an OpenType/TrueType font
 from fontTools.ttLib import TTFont
 font = TTFont(filename)
