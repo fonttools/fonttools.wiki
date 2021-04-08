@@ -8,7 +8,7 @@ font = TTFont(filename)
 
 ### cmap: Things to do with glyph names, IDs, and Unicode codepoints
 
-```
+```python
 # How to use the cmap table to map characters to glyphs
 cmap = font.getBestCmap()
 glyphs = [ cmap[ord(x)] for x in characters ]
@@ -22,7 +22,7 @@ name = font.getGlyphOrder()[glyphid]
 
 ### name: How to find and edit name strings
 
-```
+```python
 # To get the font family name in a default language:
 if not font["name"].getDebugName(16):
     familyName = font["name"].getDebugName(1)
@@ -35,7 +35,7 @@ font["name"].setName("Acme Font", 16, 3, 1, 0x409)
 
 ### metrics: How to measure various things
 
-```
+```python
 # Find the width (horizontal advance) of a glyph
 advance, lsb = font["hmtx"][glyphname]
 # Find the bounding box of a glyph
@@ -52,7 +52,7 @@ def boundingbox(font, glyphname):
 
 ### contours: How to find out if the outlines of two glyphs are the same
 
-```
+```python
 from fontTools.ttLib import TTFont
 from fontTools.pens.recordingPen import RecordingPen
 
@@ -74,7 +74,7 @@ print(p1.value == p2.value)
 
 ### GDEF: How to interpret data from the GDEF table
 
-```
+```python
 def categorize_glyph(font,glyphname):
     classdefs = font["GDEF"].table.GlyphClassDef.classDefs
     assert(glyphname in classdefs)
@@ -90,7 +90,7 @@ def categorize_glyph(font,glyphname):
 
 ### GSUB/GPOS table lookups
 
-```
+```python
 #Get a list of all lookups:
 font["GSUB"].table.LookupList.Lookup
 font["GPOS"].table.LookupList.Lookup
@@ -118,7 +118,7 @@ return anchors
 
 ### Paths
 
-```
+```python
 # How to access a glyph's path information by name (TT outlines):
 g = font["glyf"][glyphname]
 
@@ -129,7 +129,7 @@ g = glyf[glyf.getGlyphName(glyphid)]
 
 ### feaLib
 
-```
+```python
 # How to parse a fea file into an abstract syntax tree
 from fontTools.feaLib.parser import Parser
 parsetree = Parser(file, font.getReverseGlyphMap()).parse()
@@ -139,14 +139,14 @@ parsetree = Parser(file, font.getReverseGlyphMap()).parse()
 
 ### Dump an OT Table structure to XML string
 
-```
+```python
 from fontTools.misc.testTools import getXML
 "\n".join(getXML(thing.toXML))
 ```
 
 ### Table manipulation
 
-```
+```python
 # Add a new table to a font, if it does not exist
 from fontTools.ttLib import newTable
 if not "STAT" in font:
