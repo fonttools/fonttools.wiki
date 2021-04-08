@@ -10,11 +10,11 @@ font = TTFont(filename)
 
 ```
 # How to use the cmap table to map characters to glyphs
-cmap = font["cmap"].getBestCmap()
+cmap = font.getBestCmap()
 glyphs = [ cmap[ord(x)] for x in characters ]
 
 # How to determine what Unicode points are covered by the font
-codepoints = list(font["cmap"].getBestCmap().keys())
+codepoints = list(font.getBestCmap().keys())
 
 # To go from glyph ID to glyph name
 name = font.getGlyphOrder()[glyphid]
