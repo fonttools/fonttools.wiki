@@ -18,6 +18,14 @@ codepoints = list(font.getBestCmap().keys())
 
 # To go from glyph ID to glyph name
 name = font.getGlyphOrder()[glyphid]
+
+# To add/change/set a Unicode value of a specific glyph,
+# you have to set a glyph for a unicode and not a unicode for a glyph.
+# This example sets the 'a' unicode to the 's' glyph
+f = TTFont(path/to/font.ttf)
+for table in f["cmap"].tables:
+    # chr(97) == "a" 
+    table.cmap[97] = "s"
 ```
 
 ### name: How to find and edit name strings
