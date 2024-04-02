@@ -31,6 +31,8 @@ repository.
 
 ## Proposal
 
+For convenience, the project is titled "Complete module references and users' guides" to communicate the intended scope and goals of the proposed work.
+
 ### Scope 
 
 The proposed documentation project will:
